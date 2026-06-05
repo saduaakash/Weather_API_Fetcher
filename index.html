@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather API Fetcher</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+
+<body>
+
+    <!-- Stars -->
+    <div class="stars"></div>
+
+    <!-- Shooting Star -->
+    <div class="shooting-star"></div>
+
+    <!-- Clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <!-- Sun -->
+    <div class="sun"></div>
+
+    <!-- Dark Mode Button -->
+    <button class="theme-btn" onclick="toggleTheme()">
+        🌙 / ☀
+    </button>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+
+        <!-- Weather Card -->
+        <div class="card">
+
+            <h2>🌦 Weather API Fetcher</h2>
+
+            <div class="search-box">
+
+                <input
+                list="cities"
+                type="text"
+                id="city"
+                placeholder="Enter city">
+
+                <datalist id="cities">
+                    <option value="Hyderabad">
+                    <option value="Chennai">
+                    <option value="Delhi">
+                    <option value="Mumbai">
+                    <option value="Ongole">
+                    <option value="Bengaluru">
+                </datalist>
+
+                <button onclick="getWeather()">
+                    Search
+                </button>
+
+                <button onclick="getLocationWeather()">
+                    📍
+                </button>
+
+                <button onclick="voiceSearch()">
+                    🎤
+                </button>
+
+            </div>
+
+            <br>
+
+            <!-- Temperature Toggle -->
+            <label>
+                <input type="checkbox" id="unitToggle">
+                °F
+            </label>
+
+            <button onclick="saveWeatherCard()">
+                📷 Save Screenshot
+            </button>
+
+            <p id="time"></p>
+
+            <!-- Weather Result -->
+            <div id="result"></div>
+
+            <!-- Forecast -->
+            <div id="forecast"></div>
+
+        </div>
+
+        <!-- Map Card -->
+        <div class="map-card">
+
+            <h3>🗺 Live Weather Map</h3>
+
+            <select
+            id="layerSelect"
+            onchange="changeLayer()">
+
+                <option value="temp_new">
+                    Temperature
+                </option>
+
+                <option value="precipitation_new">
+                    Rain Radar
+                </option>
+
+                <option value="wind_new">
+                    Wind
+                </option>
+
+            </select>
+
+            <div id="map"></div>
+
+        </div>
+
+    </div>
+
+    <!-- Screenshot Library -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Main JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>
